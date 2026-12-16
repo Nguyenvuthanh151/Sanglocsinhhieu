@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Robot Sàng Lọc Sinh Hiệu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="phone-frame" aria-label="Giao diện robot sàng lọc sinh hiệu">
+    <section class="hero-card">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">AI Medical Screening Robot</p>
+          <h1>Robot sàng lọc sinh hiệu</h1>
+        </div>
+        <div id="statusPill" class="status-pill offline">Đang kiểm tra</div>
+      </div>
+
+      <div id="robot" class="robot happy" role="img" aria-label="Khuôn mặt robot có biểu cảm">
+        <div class="antenna"></div>
+        <div class="head">
+          <div class="visor">
+            <div class="eye eye-left"></div>
+            <div class="eye eye-right"></div>
+          </div>
+          <div class="mouth"><span></span></div>
+          <div class="cheeks"><i></i><i></i></div>
+        </div>
+        <div class="neck"></div>
+      </div>
+
+      <div class="robot-bubble" id="robotBubble">
+        Xin chào. Tôi hỗ trợ sàng lọc sơ bộ, không thay thế kết luận của bác sĩ.
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <form id="vitalForm" class="panel form-panel">
+        <div class="panel-title">
+          <h2>Nhập chỉ số sinh hiệu</h2>
+          <button type="button" id="fillDemo" class="ghost-btn">Demo</button>
+        </div>
+
+        <label>Nhịp tim <span>bpm</span>
+          <input name="heart_rate" type="number" step="0.1" min="0" placeholder="VD: 92" required />
+        </label>
+        <label>Huyết áp <span>mmHg</span>
+          <input name="blood_pressure" type="number" step="0.1" min="0" placeholder="VD: 120" required />
+        </label>
+        <label>SpO₂ <span>%</span>
+          <input name="oxygen_saturation" type="number" step="0.1" min="0" max="100" placeholder="VD: 98" required />
+        </label>
+        <label>Nhịp thở <span>lần/phút</span>
+          <input name="respiratory_rate" type="number" step="0.1" min="0" placeholder="VD: 20" required />
+        </label>
+        <label>Nhiệt độ <span>°C hoặc °F</span>
+          <input name="temperature" type="number" step="0.1" placeholder="VD: 37.1" required />
+        </label>
+
+        <button type="submit" class="primary-btn">Sàng lọc ngay</button>
+      </form>
+
+      <section class="panel result-panel" aria-live="polite">
+        <h2>Kết quả sơ bộ</h2>
+        <div id="resultBadge" class="result-badge neutral">Chưa có dữ liệu</div>
+        <div id="resultText" class="result-text">
+          Nhập đủ 5 chỉ số để robot phân cụm nguy cơ và phát hiện bất thường.
+        </div>
+        <div class="metric-list" id="metricList"></div>
+        <p class="doctor-note">Kết quả chỉ dùng để sàng lọc ban đầu. Kết luận cuối cùng phải do bác sĩ đảm nhận.</p>
+      </section>
+    </section>
+
+    <section class="chat-panel panel">
+      <div class="panel-title">
+        <h2>Trò chuyện với robot</h2>
+        <div class="voice-actions">
+          <button type="button" id="micBtn" class="round-btn" title="Nói với robot">🎙</button>
+          <button type="button" id="speakBtn" class="round-btn" title="Đọc phản hồi">🔊</button>
+        </div>
+      </div>
+      <div id="chatLog" class="chat-log">
+        <div class="msg bot">Tôi có thể hỏi thông tin cơ bản và giải thích kết quả sàng lọc sơ bộ. Hãy nhập chỉ số sinh hiệu hoặc bấm micro để nói.</div>
+      </div>
+      <div class="chat-input-row">
+        <input id="chatInput" type="text" placeholder="Nhập câu hỏi hoặc triệu chứng muốn trao đổi..." />
+        <button id="sendBtn" class="primary-btn small">Gửi</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
